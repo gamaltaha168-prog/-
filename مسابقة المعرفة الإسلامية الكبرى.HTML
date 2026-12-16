@@ -1,0 +1,1360 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة المليون الإسلامية الشاملة</title>
+  <style>
+:root {
+  --bg-deep: #07192c;
+  --bg-card: #0e2a47;
+  --emerald: #0d6e52;
+  --emerald-light: #10b981;
+  --gold: #eab308;
+  --gold-bright: #fde047;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #133b63 0%, var(--bg-deep) 80%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  direction: rtl;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 20px;
+  background: rgba(14, 42, 71, 0.88);
+  border: 2px solid rgba(234, 179, 8, 0.45);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.game-title {
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+  font-weight: bold;
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-select {
+  background: rgba(7, 25, 44, 0.95);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+}
+
+.category-select option {
+  background: #07192c;
+  color: #f8fafc;
+}
+
+.highscore-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn-reset-score {
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid #f87171;
+  color: #fecaca;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reset-score:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.sound-btn {
+  background: rgba(13, 110, 82, 0.45);
+  border: 1px solid var(--emerald-light);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sound-btn:hover {
+  background: var(--emerald);
+}
+
+.lifelines-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.lifeline-btn {
+  background: linear-gradient(135deg, #133b63, #092038);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lifeline-btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: #07192c;
+  transform: translateY(-2px);
+}
+
+.lifeline-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-color: #64748b;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.timer-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  background: rgba(7, 25, 44, 0.7);
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timer-circle {
+  min-width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2.5px solid var(--emerald-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: var(--emerald-light);
+}
+
+.timer-circle.warning {
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+.timer-circle.danger {
+  border-color: #f87171;
+  color: #f87171;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.timer-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #10b981, #eab308);
+  transition: width 0.3s linear;
+}
+
+.question-box {
+  background: linear-gradient(180deg, rgba(13, 110, 82, 0.25), rgba(7, 25, 44, 0.9));
+  border: 1.5px solid rgba(234, 179, 8, 0.5);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.category-badge {
+  display: inline-block;
+  background: rgba(234, 179, 8, 0.2);
+  color: var(--gold-bright);
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.option-btn {
+  background: rgba(19, 59, 99, 0.65);
+  border: 1.5px solid rgba(234, 179, 8, 0.4);
+  color: var(--text-main);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: rgba(234, 179, 8, 0.22);
+  border-color: var(--gold-bright);
+}
+
+.option-btn.selected {
+  background: #d97706;
+  border-color: #fde047;
+  color: #fff;
+}
+
+.option-btn.correct {
+  background: #059669;
+  border-color: #34d399;
+  color: #fff;
+  font-weight: bold;
+}
+
+.option-btn.wrong {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #fff;
+}
+
+.option-btn.hidden-option {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.status-banner {
+  text-align: center;
+  padding: 10px;
+  background: rgba(7, 25, 44, 0.8);
+  border-radius: 10px;
+  color: var(--gold-bright);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.explanation-box {
+  display: none;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid var(--emerald-light);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.explanation-box.show {
+  display: block;
+}
+
+.explanation-title {
+  color: #34d399;
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.action-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-next {
+  display: none;
+  background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+  border: none;
+  color: #fff;
+  padding: 11px 26px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-next.show {
+  display: inline-block;
+}
+
+.btn-withdraw {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid #f87171;
+  color: #fca5a5;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-withdraw:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.ladder-panel {
+  background: rgba(7, 25, 44, 0.85);
+  border: 1.5px solid rgba(234, 179, 8, 0.35);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ladder-title {
+  text-align: center;
+  color: var(--gold-bright);
+  font-weight: bold;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ladder-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+
+.ladder-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.ladder-item.milestone {
+  color: var(--gold-bright);
+  font-weight: bold;
+  background: rgba(234, 179, 8, 0.1);
+}
+
+.ladder-item.active {
+  background: linear-gradient(90deg, var(--gold), #d97706);
+  color: #07192c;
+  font-weight: bold;
+}
+
+.ladder-item.passed {
+  color: #34d399;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 15px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-title {
+  color: var(--gold-bright);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.modal-message {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn-restart {
+  background: var(--gold);
+  color: #07192c;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .game-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="game-wrapper">
+  <div class="main-stage">
+    <div class="header-bar">
+      <div class="game-title">🌙 مسابقة المعرفة الإسلامية الكبرى</div>
+      <div class="top-controls">
+        <select id="topic-select" class="category-select" onchange="changeTopic()" title="اختر قسم الأسئلة">
+          <option value="all">📚 القسم: شامل (الكل)</option>
+          <option value="القرآن الكريم">📖 القرآن الكريم</option>
+          <option value="السيرة النبوية">🕌 السيرة النبوية</option>
+          <option value="الفقه الإسلامي">⚖️ الفقه الإسلامي</option>
+          <option value="الصحابة">⚔️ الصحابة الكرام</option>
+          <option value="أمهات المؤمنين">👑 أمهات المؤمنين</option>
+        </select>
+
+        <div class="highscore-group">
+          <span id="highscore-badge">🏆 أعلى رصيد: 0 نقطة</span>
+          <button class="btn-reset-score" onclick="resetHighScore()" title="تصفير أعلى رصيد">🔄 تصفير</button>
+        </div>
+
+        <button class="sound-btn" id="btn-sound" onclick="toggleSound()">🔊 الصوت: مفعل</button>
+      </div>
+    </div>
+
+    <div class="lifelines-bar">
+      <button class="lifeline-btn" id="btn-5050" onclick="useFiftyFifty()">🌓 حذف إجابتين</button>
+      <button class="lifeline-btn" id="btn-audience" onclick="useAudience()">👥 رأي الجمهور</button>
+      <button class="lifeline-btn" id="btn-skip" onclick="useSkip()">🔄 تغيير السؤال</button>
+      <button class="lifeline-btn" id="btn-time" onclick="useExtraTime()">⏳ +20 ثانية</button>
+    </div>
+
+    <div class="timer-section">
+      <div class="timer-circle" id="timer-display">30</div>
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar"></div>
+      </div>
+    </div>
+
+    <div class="question-box">
+      <div class="category-badge" id="category-badge">التصنيف</div>
+      <div class="question-text" id="question-text">جاري تحميل السؤال...</div>
+    </div>
+
+    <div class="options-grid" id="options-container"></div>
+
+    <div class="status-banner" id="status-banner">اختر الإجابة الصحيحة قبل انتهاء الوقت</div>
+
+    <div class="explanation-box" id="explanation-box">
+      <div class="explanation-title">💡 فائدة ومعلومة:</div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-next" id="btn-next" onclick="proceedNext()">السؤال التالي ⬅</button>
+      <button class="btn-withdraw" id="btn-withdraw" onclick="withdrawGame()">🏳️ انسحاب والاحتفاظ بالرصيد</button>
+    </div>
+  </div>
+
+  <div class="ladder-panel">
+    <div class="ladder-title">💎 سُلّم الجوائز والنقاط</div>
+    <ul class="ladder-list" id="ladder-list"></ul>
+  </div>
+</div>
+
+<div class="modal-overlay" id="end-modal">
+  <div class="modal-box">
+    <h2 class="modal-title" id="modal-title">انتهت المسابقة</h2>
+    <p class="modal-message" id="modal-message"></p>
+    <button class="btn-restart" onclick="restartGame()">🔁 العب مرة أخرى</button>
+  </div>
+</div>
+
+<script>
+const prizes = new Array(
+  "100 نقطة", "200 نقطة", "300 نقطة", "500 نقطة", "1,000 نقطة",
+  "2,000 نقطة", "4,000 نقطة", "8,000 نقطة", "16,000 نقطة", "32,000 نقطة",
+  "64,000 نقطة", "125,000 نقطة", "250,000 نقطة", "500,000 نقطة", "1,000,000 نقطة"
+);
+
+const prizeValues = new Array(
+  100, 200, 300, 500, 1000,
+  2000, 4000, 8000, 16000, 32000,
+  64000, 125000, 250000, 500000, 1000000
+);
+
+const safeMilestones = new Array(4, 9);
+
+const easyQuestions = new Array(
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - سهل",
+    q: "ما هي أطول سورة في القرآن الكريم؟",
+    options: new Array("سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"),
+    answer: 1,
+    info: "سورة البقرة هي أطول سورة في القرآن الكريم وعدد آياتها 286 آية."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - سهل",
+    q: "في أي مدينة وُلد النبي محمد صلى الله عليه وسلم؟",
+    options: new Array("المدينة المنورة", "مكة المكرمة", "الطائف", "القدس"),
+    answer: 1,
+    info: "وُلد النبي صلى الله عليه وسلم في مكة المكرمة في عام الفيل."
+  },
+  {
+    topic: "أمهات المؤمنين",
+    cat: "أمهات المؤمنين - سهل",
+    q: "من هي أول زوجات النبي صلى الله عليه وسلم وأول من آمن به من النساء؟",
+    options: new Array("عائشة بنت أبي بكر", "خديجة بنت خويلد", "حفصة بنت عمر", "سودة بنت زمعة"),
+    answer: 1,
+    info: "السيدة خديجة بنت خويلد رضي الله عنها هي أول أمهات المؤمنين وأول من آمن بالنبي صلى الله عليه وسلم."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - سهل",
+    q: "من هو أول الخلفاء الراشدين بعد وفاة النبي صلى الله عليه وسلم؟",
+    options: new Array("عمر بن الخطاب", "عثمان بن عفان", "أبو بكر الصديق", "علي بن أبي طالب"),
+    answer: 2,
+    info: "أبو بكر الصديق رضي الله عنه هو أول الخلفاء الراشدين وصاحب النبي في الغار."
+  },
+  {
+    topic: "الفقه الإسلامي",
+    cat: "الفقه الإسلامي - سهل",
+    q: "كم عدد الصلوات المفروضة على المسلم في اليوم والليلة؟",
+    options: new Array("ثلاث صلوات", "أربع صلوات", "خمس صلوات", "ست صلوات"),
+    answer: 2,
+    info: "الصلوات المفروضة خمس: الفجر، الظهر، العصر، المغرب، والعشاء."
+  },
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - سهل",
+    q: "ما هي السورة التي تُسمى قلب القرآن الكريم؟",
+    options: new Array("سورة الملك", "سورة يس", "سورة الرحمن", "سورة الكهف"),
+    answer: 1,
+    info: "تُلقب سورة يس بقلب القرآن لعظم ما اشتملت عليه من دلائل التوحيد والبعث."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - سهل",
+    q: "ما اسم الغار الذي كان يتعبد فيه النبي صلى الله عليه وسلم قبل البعثة؟",
+    options: new Array("غار ثور", "غار حراء", "غار أحد", "غار سلع"),
+    answer: 1,
+    info: "في غار حراء بجبل النور نزل الوحي جبريل عليه السلام لأول مرة بقوله: (اقرأ باسم ربك الذي خلق)."
+  },
+  {
+    topic: "الفقه الإسلامي",
+    cat: "الفقه الإسلامي - سهل",
+    q: "ما هو الركن الثاني من أركان الإسلام؟",
+    options: new Array("إيتاء الزكاة", "إقام الصلاة", "صوم رمضان", "حج البيت"),
+    answer: 1,
+    info: "أركان الإسلام خمسة: الشهادتان، ثم إقام الصلاة، ثم إيتاء الزكاة، ثم صوم رمضان، ثم حج البيت."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - سهل",
+    q: "من هو مؤذن الرسول صلى الله عليه وسلم الأول في الإسلام؟",
+    options: new Array("عبد الله بن أم مكتوم", "بلال بن رباح", "أبو محذورة", "سعد القرظ"),
+    answer: 1,
+    info: "بلال بن رباح رضي الله عنه هو أول مؤذن في الإسلام وصاحب الصوت الندي."
+  },
+  {
+    topic: "أمهات المؤمنين",
+    cat: "أمهات المؤمنين - سهل",
+    q: "من هي أم المؤمنين التي لُقبت بـ (الصديقة بنت الصديق)؟",
+    options: new Array("حفصة بنت عمر", "عائشة بنت أبي بكر", "أم سلمة", "زينب بنت خزيمة"),
+    answer: 1,
+    info: "عائشة بنت أبي بكر الصديق رضي الله عنهما هي أفقه نساء الأمة وأكثرهن رواية للحديث."
+  },
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - سهل",
+    q: "كم عدد أجزاء القرآن الكريم؟",
+    options: new Array("20 جزءاً", "25 جزءاً", "30 جزءاً", "40 جزءاً"),
+    answer: 2,
+    info: "ينقسم القرآن الكريم إلى 30 جزءاً و114 سورة."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - سهل",
+    q: "كم استمرت الدعوة السرية في مكة المكرمة؟",
+    options: new Array("سنة واحدة", "ثلاث سنوات", "خمس سنوات", "عشر سنوات"),
+    answer: 1,
+    info: "استمرت الدعوة السرية ثلاث سنوات قبل أن يؤمر النبي صلى الله عليه وسلم بالجهر بالدعوة."
+  },
+  {
+    topic: "الفقه الإسلامي",
+    cat: "الفقه الإسلامي - سهل",
+    q: "في أي شهر هجري يؤدي المسلمون فريضة الحج؟",
+    options: new Array("محرم", "رمضان", "شوال", "ذو الحجة"),
+    answer: 3,
+    info: "تؤدى مناسك الحج في شهر ذي الحجة من كل عام هجري."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - سهل",
+    q: "من هو الصحابي الذي لُقب بـ (الفاروق)؟",
+    options: new Array("أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "حمزة بن عبد المطلب"),
+    answer: 1,
+    info: "لُقب عمر بن الخطاب رضي الله عنه بالفاروق لأن الله فرّق بإسلامه بين الحق والباطل."
+  },
+  {
+    topic: "أمهات المؤمنين",
+    cat: "أمهات المؤمنين - سهل",
+    q: "من هي أم المؤمنين التي حُفظت عندها النسخة الأولى المجموعة من القرآن الكريم؟",
+    options: new Array("عائشة بنت أبي بكر", "حفصة بنت عمر", "أم حبيبة", "ميمونة بنت الحارث"),
+    answer: 1,
+    info: "حفصة بنت عمر بن الخطاب رضي الله عنهما حُفظت عندها الصحف التي جُمعت في عهد أبي بكر الصديق."
+  }
+);
+
+const mediumQuestions = new Array(
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - متوسط",
+    q: "ما هي السورة التي تخلو تماماً من البسملة في بدايتها؟",
+    options: new Array("سورة الأنفال", "سورة التوبة", "سورة الرعد", "سورة محمد"),
+    answer: 1,
+    info: "سورة التوبة (براءة) هي السورة الوحيدة التي لا تبدأ بـ (بسم الله الرحمن الرحيم)."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - متوسط",
+    q: "ما اسم الناقة التي هاجر عليها النبي صلى الله عليه وسلم إلى المدينة؟",
+    options: new Array("العضباء", "القصواء", "الجدعاء", "البراق"),
+    answer: 1,
+    info: "القصواء هي ناقة النبي صلى الله عليه وسلم التي بركت في موضع مسجده الشريف بالمدينة."
+  },
+  {
+    topic: "أمهات المؤمنين",
+    cat: "أمهات المؤمنين - متوسط",
+    q: "من هي أم المؤمنين التي لُقبت بـ (أم المساكين) لكثرة صدقتها وعطفها عليهم؟",
+    options: new Array("زينب بنت خزيمة", "زينب بنت جحش", "جويرية بنت الحارث", "صفية بنت حيي"),
+    answer: 0,
+    info: "زينب بنت خزيمة رضي الله عنها لُقبت بأم المساكين حتى قبل الإسلام لإطعامها المساكين وتفقدهم."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - متوسط",
+    q: "من هو الصحابي الذي لُقب بـ (سيف الله المسلول)؟",
+    options: new Array("سعد بن أبي وقاص", "خالد بن الوليد", "الزبير بن العوام", "أبو عبيدة بن الجراح"),
+    answer: 1,
+    info: "أطلق النبي صلى الله عليه وسلم لقب (سيف الله المسلول) على خالد بن الوليد رضي الله عنه في غزوة مؤتة."
+  },
+  {
+    topic: "الفقه الإسلامي",
+    cat: "الفقه الإسلامي - متوسط",
+    q: "ما حكم صلاة الكسوف والخسوف عند جمهور الفقهاء؟",
+    options: new Array("فرض عين", "سنة مؤكدة", "فرض كفاية", "مباحة"),
+    answer: 1,
+    info: "صلاة الكسوف والخسوف سنة مؤكدة عن النبي صلى الله عليه وسلم، وتُصلى ركعتين في كل ركعة ركوعان."
+  },
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - متوسط",
+    q: "في أي سورة وردت آية الكرسي التي هي أعظم آية في كتاب الله؟",
+    options: new Array("سورة آل عمران", "سورة البقرة", "سورة المائدة", "سورة الحشر"),
+    answer: 1,
+    info: "آية الكرسي هي الآية رقم 255 من سورة البقرة."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - متوسط",
+    q: "كم كان عدد المسلمين في غزوة بدر الكبرى تقريباً؟",
+    options: new Array("150 مقاتلاً", "313 مقاتلاً", "700 مقاتل", "1000 مقاتل"),
+    answer: 1,
+    info: "كان عدد المسلمين في غزوة بدر 313 أو 314 رجلاً، وانتصروا فيها نصراً عظيماً."
+  },
+  {
+    topic: "الفقه الإسلامي",
+    cat: "الفقه الإسلامي - متوسط",
+    q: "ما هو أقل نصاب للفضة تجب فيه الزكاة بالجرامات؟",
+    options: new Array("85 جراماً", "200 جرام", "595 جراماً", "1000 جرام"),
+    answer: 2,
+    info: "نصاب الفضة مئتا درهم شرعي، وتُقدّر بنحو 595 جراماً من الفضة الخالصة."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - متوسط",
+    q: "من هو الصحابي الذي نام في فراش النبي صلى الله عليه وسلم ليلة الهجرة؟",
+    options: new Array("زيد بن حارثة", "علي بن أبي طالب", "عبد الله بن مسعود", "طلحة بن عبيد الله"),
+    answer: 1,
+    info: "نام علي بن أبي طالب رضي الله عنه في فراش النبي صلى الله عليه وسلم ليرد الأمانات إلى أهلها."
+  },
+  {
+    topic: "القرآن الكريم",
+    cat: "القرآن الكريم - متوسط",
+    q: "ما هي السورة التي ذُكرت فيها البسملة مرتين؟",
+    options: new Array("سورة النمل", "سورة الإسراء", "سورة الكهف", "سورة القصص"),
+    answer: 0,
+    info: "سورة النمل بدأت بالبسملة، ووردت فيها مرة ثانية في رسالة سليمان عليه السلام: (إنه من سليمان وإنه بسم الله الرحمن الرحيم)."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - متوسط",
+    q: "في أي غزوة أشار سلمان الفارسي بحفر الخندق حول المدينة؟",
+    options: new Array("غزوة أحد", "غزوة الأحزاب", "غزوة خيبر", "غزوة تبوك"),
+    answer: 1,
+    info: "أشار سلمان الفارسي رضي الله عنه بحفر الخندق في غزوة الأحزاب (الخندق) سنة 5 هـ."
+  },
+  {
+    topic: "الصحابة",
+    cat: "الصحابة - متوسط",
+    q: "من هو الصحابي الذي لُقب بـ (حبر الأمة وترجمان القرآن)؟",
+    options: new Array("عبد الله بن عمر", "عبد الله بن عباس", "عبد الله بن مسعود", "أبي بن كعب"),
+    answer: 1,
+    info: "عبد الله بن عباس رضي الله عنهما دعا له النبي صلى الله عليه وسلم بقوله: (اللهم فقهه في الدين وعلمه التأويل)."
+  },
+  {
+    topic: "أمهات المؤمنين",
+    cat: "أمهات المؤمنين - متوسط",
+    q: "من هي أم المؤمنين التي زوّجها الله لنبيه من فوق سبع سماوات؟",
+    options: new Array("زينب بنت جحش", "جويرية بنت الحارث", "سودة بنت زمعة", "خديجة بنت خويلد"),
+    answer: 0,
+    info: "زينب بنت جحش رضي الله عنها نزل في زواجها قوله تعالى: (فلما قضى زيد منها وطراً زوجناكها) لإبطال التبني."
+  },
+  {
+    topic: "السيرة النبوية",
+    cat: "السيرة النبوية - متوسط",
+    q: "في أي غزوة جُرح النبي صلى الله عليه وسلم وكُسرت رباعيته؟",
+    options: new Array("غزوة بدر", "غزوة أحد", "غزوة تبوك", "غزوة حنين"),
+    answer: 1,
+    info: "وقعت غزوة أحد في السنة الثالثة للهجرة، وفيها جُرح وجه النبي صلى الله عليه وسلم وكُسرت رباعيته."
+  },
+  {
+    topic: "الفقه الإسلامي",
+
+
+cat: "الفقه الإسلامي - متوسط",
+q: "كم يوماً يصوم من أراد صيام الست من شوال بعد رمضان؟",
+options: new Array("ثلاثة أيام", "ستة أيام", "عشرة أيام", "خمسة عشر يوماً"),
+answer: 1,
+info: "من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر، لأن الحسنة بعشر أمثالها."
+}
+);
+const hardQuestions = new Array(
+{
+topic: "القرآن الكريم",
+cat: "القرآن الكريم - متقدم",
+q: "من هو الصحابي الوحيد الذي ذُكر اسمه صراحةً في القرآن الكريم؟",
+options: new Array("أبو بكر الصديق", "زيد بن حارثة", "بلال بن رباح", "أنس بن مالك"),
+answer: 1,
+info: "ذُكر اسم زيد بن حارثة رضي الله عنه في الآية 37 من سورة الأحزاب: (فلما قضى زيد منها وطراً زوجناكها)."
+},
+{
+topic: "أمهات المؤمنين",
+cat: "أمهات المؤمنين - متقدم",
+q: "من هي أم المؤمنين التي أُعتق بسبب زواجها مئة أهل بيت من قومها بني المصطلق؟",
+options: new Array("صفية بنت حيي", "جويرية بنت الحارث", "ميمونة بنت الحارث", "أم حبيبة"),
+answer: 1,
+info: "جويرية بنت الحارث رضي الله عنها أعتق الصحابة أسرى قومها إكراماً لمصاهرة النبي صلى الله عليه وسلم."
+},
+{
+topic: "الصحابة",
+cat: "الصحابة - متقدم",
+q: "من هو الصحابي الجليل الذي كُلّف بجمع القرآن الكريم في عهد أبي بكر وعثمان؟",
+options: new Array("زيد بن ثابت", "معاذ بن جبل", "أبو موسى الأشعري", "أبي بن كعب"),
+answer: 0,
+info: "زيد بن ثابت رضي الله عنه كان من كتّاب الوحي، وترأس لجنة جمع القرآن ونسخه."
+},
+{
+topic: "أمهات المؤمنين",
+cat: "أمهات المؤمنين - خبير",
+q: "من هي آخر أمهات المؤمنين وفاةً؟",
+options: new Array("عائشة بنت أبي بكر", "أم سلمة", "ميمونة بنت الحارث", "صفية بنت حيي"),
+answer: 1,
+info: "أم سلمة هند بنت أبي أمية رضي الله عنها هي آخر أمهات المؤمنين وفاةً سنة 61 هـ أو 62 هـ."
+},
+{
+topic: "القرآن الكريم",
+cat: "القرآن الكريم - خبير",
+q: "كم عدد السور القرآنية التي تبدأ بالحروف المقطعة (الم)؟",
+options: new Array("أربع سور", "خمس سور", "ست سور", "سبع سور"),
+answer: 2,
+info: "السور الست التي تبدأ بـ (الم) هي: البقرة، آل عمران، العنكبوت، الروم، لقمان، والسجدة."
+},
+{
+topic: "الصحابة",
+cat: "الصحابة - متقدم",
+q: "من هو الصحابي الذي تستحي منه الملائكة كما أخبر النبي صلى الله عليه وسلم؟",
+options: new Array("أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"),
+answer: 2,
+info: "قال النبي صلى الله عليه وسلم في حق عثمان بن عفان رضي الله عنه: (ألا أستحي من رجل تستحي منه الملائكة)."
+},
+{
+topic: "السيرة النبوية",
+cat: "السيرة النبوية - متقدم",
+q: "من هو أول سفير في الإسلام أرسله النبي صلى الله عليه وسلم إلى المدينة لتعليم أهلها؟",
+options: new Array("مصعب بن عمير", "معاذ بن جبل", "أبو موسى الأشعري", "عمرو بن أمية"),
+answer: 0,
+info: "أُرسل مصعب بن عمير رضي الله عنه بعد بيعة العقبة الأولى فأسلم على يديه كبار سادة الأنصار."
+},
+{
+topic: "الفقه الإسلامي",
+cat: "الفقه الإسلامي - متقدم",
+q: "ما هو الميقات المكاني المخصص لأهل مصر والشام والمغرب عند الإحرام للحج أو العمرة؟",
+options: new Array("ذو الحليفة", "قرن المنازل", "الجحفة", "يلملم"),
+answer: 2,
+info: "الجحفة (وتُحرم الناس اليوم من رابغ لمحاذاتها) هي ميقات أهل الشام ومصر والمغرب."
+},
+{
+topic: "الصحابة",
+cat: "الصحابة - خبير",
+q: "من هو الصحابي الذي اهتز لموته عرش الرحمن كما ثبت في الصحيحين؟",
+options: new Array("سعد بن أبي وقاص", "سعد بن معاذ", "أسيد بن حضير", "أبو دجانة"),
+answer: 1,
+info: "هو سيد الأوس سعد بن معاذ رضي الله عنه، تُوفي متأثراً بجراحه بعد غزوة الخندق."
+},
+{
+topic: "الفقه الإسلامي",
+cat: "الفقه الإسلامي - متقدم",
+q: "كم عدد تكبيرات صلاة العيدين في الركعة الأولى بعد تكبيرة الإحرام عند الجمهور؟",
+options: new Array("خمس تكبيرات", "ست تكبيرات", "سبع تكبيرات", "تسع تكبيرات"),
+answer: 2,
+info: "يكبر الإمام والمأموم في الركعة الأولى سبع تكبيرات بعد تكبيرة الإحرام، وفي الثانية خمس تكبيرات."
+},
+{
+topic: "أمهات المؤمنين",
+cat: "أمهات المؤمنين - متقدم",
+q: "من هي أم المؤمنين التي تزوجها النبي صلى الله عليه وسلم في عمرة القضاء وكانت آخر من تزوجهن؟",
+options: new Array("ميمونة بنت الحارث", "صفية بنت حيي", "أم حبيبة", "جويرية بنت الحارث"),
+answer: 0,
+info: "ميمونة بنت الحارث الهلالية رضي الله عنها هي آخر من تزوجهن النبي صلى الله عليه وسلم سنة 7 هـ."
+},
+{
+topic: "الفقه الإسلامي",
+cat: "الفقه الإسلامي - متقدم",
+q: "ما اسم البيع الذي يُشترط فيه تسليم رأس المال في مجلس العقد وتأجيل تسليم السلعة؟",
+options: new Array("بيع المرابحة", "بيع السَّلَم", "بيع العينة", "بيع التولية"),
+answer: 1,
+info: "بيع السَّلَم هو بيع موصوف في الذمة بثمن معجّل يُدفع في مجلس العقد وسلعة مؤجلة إلى أجل معلوم."
+},
+{
+topic: "القرآن الكريم",
+cat: "القرآن الكريم - خبير",
+q: "ما هي السورة التي انتهت باسم نبيين كريمين؟",
+options: new Array("سورة الأعلى", "سورة الأنبياء", "سورة هود", "سورة الصافات"),
+answer: 0,
+info: "انتهت سورة الأعلى بقوله تعالى: (صحف إبراهيم وموسى)."
+},
+{
+topic: "السيرة النبوية",
+cat: "السيرة النبوية - خبير",
+q: "في أي عام هجري فُتحت مكة المكرمة؟",
+options: new Array("السنة السابعة للهجرة", "السنة الثامنة للهجرة", "السنة التاسعة للهجرة", "السنة العاشرة للهجرة"),
+answer: 1,
+info: "وقع فتح مكة في شهر رمضان من السنة الثامنة للهجرة."
+},
+{
+topic: "الفقه الإسلامي",
+cat: "الفقه الإسلامي - خبير",
+q: "ما هو نصاب زكاة الذهب الخالص بالجرامات عند جمهور الفقهاء المعاصرين؟",
+options: new Array("50 جراماً", "75 جراماً", "85 جراماً", "100 جرام"),
+answer: 2,
+info: "نصاب الذهب الخالص (عيار 24) يعادل عشرين مثقالاً، وتساوي 85 جراماً تقريباً."
+}
+);
+const reservePool = new Array(
+{
+topic: "الفقه الإسلامي",
+cat: "الفقه الإسلامي - احتياطي",
+q: "ما حكم صلاة الوتر عند جمهور الفقهاء (المالكية والشافعية والحنابلة)؟",
+options: new Array("فرض عين", "سنة مؤكدة", "مباحة", "فرض كفاية"),
+answer: 1,
+info: "صلاة الوتر سنة مؤكدة عند الجمهور، وأقلها ركعة واحدة، ووقتها ما بين صلاة العشاء وطلوع الفجر."
+},
+{
+topic: "الصحابة",
+cat: "الصحابة - احتياطي",
+q: "من هو الصحابي الجليل الملقب بـ (أمين هذه الأمة)؟",
+options: new Array("أبو عبيدة بن الجراح", "معاذ بن جبل", "طلحة بن عبيد الله", "سعيد بن زيد"),
+answer: 0,
+info: "قال النبي صلى الله عليه وسلم: (لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح)."
+},
+{
+topic: "القرآن الكريم",
+cat: "القرآن الكريم - احتياطي",
+q: "ما هي السورة التي تعدل ثلث القرآن الكريم في الأجر كما أخبر النبي صلى الله عليه وسلم؟",
+options: new Array("سورة الفلق", "سورة الإخلاص", "سورة الكافرون", "سورة النصر"),
+answer: 1,
+info: "سورة الإخلاص (قل هو الله أحد) تعدل ثلث القرآن لأنها أخلصت الحديث عن توحيد الله وصفاته."
+}
+);
+const letters = new Array("أ", "ب", "ج", "د");
+const QUESTION_TIME = 30;
+const HIGH_SCORE_KEY = "islamic_millionaire_highscore_v1";
+let currentIndex = 0;
+let activeQuestions = new Array();
+let selectedTopic = "all";
+let isLocked = false;
+let used5050 = false;
+let usedAudience = false;
+let usedSkip = false;
+let usedExtraTime = false;
+let timeLeft = QUESTION_TIME;
+let timerInterval = null;
+let pendingAction = null;
+let soundEnabled = true;
+function speakArabic(text) {
+if (!soundEnabled) return;
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+const utterance = new SpeechSynthesisUtterance(text);
+utterance.lang = "ar-SA";
+utterance.rate = 0.95;
+utterance.pitch = 1.05;
+const voices = window.speechSynthesis.getVoices();
+const arabicVoice = voices.find(function(v) {
+return v.lang && v.lang.toLowerCase().includes("ar");
+});
+if (arabicVoice) {
+utterance.voice = arabicVoice;
+}
+window.speechSynthesis.speak(utterance);
+}
+}
+if ("speechSynthesis" in window) {
+window.speechSynthesis.onvoiceschanged = function() {
+window.speechSynthesis.getVoices();
+};
+}
+function toggleSound() {
+soundEnabled = !soundEnabled;
+const btn = document.getElementById("btn-sound");
+if (soundEnabled) {
+btn.textContent = "🔊 الصوت: مفعل";
+speakArabic("الصوت مفعل");
+} else {
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+}
+btn.textContent = "🔇 الصوت: مكتوم";
+}
+}
+function getSavedHighScore() {
+try {
+const saved = localStorage.getItem(HIGH_SCORE_KEY);
+return saved ? parseInt(saved, 10) : 0;
+} catch (e) {
+return 0;
+}
+}
+function updateHighScore(newScore) {
+const currentHigh = getSavedHighScore();
+if (newScore > currentHigh) {
+try {
+localStorage.setItem(HIGH_SCORE_KEY, String(newScore));
+} catch (e) {}
+}
+renderHighScore();
+}
+function resetHighScore() {
+if (confirm("هل أنت متأكد من رغبتك في تصفير أعلى رصيد محفوظ في المتصفح؟")) {
+try {
+localStorage.setItem(HIGH_SCORE_KEY, "0");
+} catch (e) {}
+renderHighScore();
+document.getElementById("status-banner").textContent = "تم تصفير أعلى رصيد بنجاح!";
+}
+}
+function renderHighScore() {
+const high = getSavedHighScore();
+document.getElementById("highscore-badge").textContent =
+"🏆 أعلى رصيد: " + high.toLocaleString("en-US") + " نقطة";
+}
+function changeTopic() {
+const select = document.getElementById("topic-select");
+selectedTopic = select.value;
+initGame();
+}
+function shuffleArray(arr) {
+const copy = arr.slice();
+for (let i = copy.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const temp = copy.at(i);
+copy.splice(i, 1, copy.at(j));
+copy.splice(j, 1, temp);
+}
+return copy;
+}
+function buildRandomSet() {
+if (selectedTopic === "all") {
+const e = shuffleArray(easyQuestions).slice(0, 5);
+const m = shuffleArray(mediumQuestions).slice(0, 5);
+const h = shuffleArray(hardQuestions).slice(0, 5);
+return e.concat(m, h);
+}
+const topicEasy = shuffleArray(easyQuestions.filter(function(q) { return q.topic === selectedTopic; }));
+const topicMed = shuffleArray(mediumQuestions.filter(function(q) { return q.topic === selectedTopic; }));
+const topicHard = shuffleArray(hardQuestions.filter(function(q) { return q.topic === selectedTopic; }));
+const topicRes = shuffleArray(reservePool.filter(function(q) { return q.topic === selectedTopic; }));
+let combined = topicEasy.concat(topicMed, topicHard, topicRes);
+if (combined.length < 15) {
+const remainingOthers = shuffleArray(
+easyQuestions.concat(mediumQuestions, hardQuestions, reservePool).filter(function(q) {
+return q.topic !== selectedTopic;
+})
+);
+combined = combined.concat(remainingOthers.slice(0, 15 - combined.length));
+}
+return combined.slice(0, 15);
+}
+function initGame() {
+stopTimer();
+currentIndex = 0;
+isLocked = false;
+used5050 = false;
+usedAudience = false;
+usedSkip = false;
+usedExtraTime = false;
+pendingAction = null;
+activeQuestions = buildRandomSet();
+document.getElementById("btn-5050").disabled = false;
+document.getElementById("btn-audience").disabled = false;
+document.getElementById("btn-skip").disabled = false;
+document.getElementById("btn-time").disabled = false;
+document.getElementById("end-modal").classList.remove("show");
+renderHighScore();
+renderLadder();
+loadQuestion();
+}
+function startTimer() {
+stopTimer();
+timeLeft = QUESTION_TIME;
+updateTimerUI();
+timerInterval = setInterval(function() {
+if (isLocked) {
+stopTimer();
+return;
+}
+timeLeft--;
+updateTimerUI();
+if (timeLeft <= 0) {
+stopTimer();
+handleTimeOut();
+}
+}, 1000);
+}
+function stopTimer() {
+if (timerInterval) {
+clearInterval(timerInterval);
+timerInterval = null;
+}
+}
+function updateTimerUI() {
+const display = document.getElementById("timer-display");
+const bar = document.getElementById("timer-bar");
+display.textContent = timeLeft;
+const maxTime = timeLeft > QUESTION_TIME ? timeLeft : QUESTION_TIME;
+const percentage = Math.max(0, Math.min(100, (timeLeft / maxTime) * 100));
+bar.style.width = percentage + "%";
+display.classList.remove("warning", "danger");
+if (timeLeft <= 7) {
+display.classList.add("danger");
+bar.style.background = "#f87171";
+} else if (timeLeft <= 15) {
+display.classList.add("warning");
+bar.style.background = "#fbbf24";
+} else {
+bar.style.background = "linear-gradient(90deg, #10b981, #eab308)";
+}
+}
+function showExplanation(item, nextStepType) {
+document.getElementById("explanation-text").textContent = item.info;
+document.getElementById("explanation-box").classList.add("show");
+const nextBtn = document.getElementById("btn-next");
+if (nextStepType === "next") {
+nextBtn.textContent = "السؤال التالي ⬅";
+} else if (nextStepType === "win") {
+nextBtn.textContent = "عرض النتيجة النهائية 🏆";
+} else {
+nextBtn.textContent = "عرض النتيجة النهائية";
+}
+pendingAction = nextStepType;
+nextBtn.classList.add("show");
+document.getElementById("btn-withdraw").style.display = "none";
+}
+function proceedNext() {
+if (pendingAction === "next") {
+currentIndex++;
+loadQuestion();
+} else if (pendingAction === "win") {
+updateHighScore(1000000);
+speakArabic("انتهت المسابقة");
+showEndModal(
+"مبروك! أتممت المسابقة بنجاح!",
+"أجبت على جميع الأسئلة الـ 15 وحصلت على الجائزة الكبرى: " + prizes.at(currentIndex) + "."
+);
+} else if (pendingAction === "lose") {
+const guaranteedText = getGuaranteedPrizeText();
+updateHighScore(getGuaranteedPrizeNumeric());
+speakArabic("انتهت المسابقة");
+showEndModal(
+"انتهت المسابقة",
+"للأسف الإجابة غير صحيحة. رصيدك المضمون هو: " + guaranteedText + "."
+);
+} else if (pendingAction === "timeout") {
+const guaranteedText = getGuaranteedPrizeText();
+updateHighScore(getGuaranteedPrizeNumeric());
+speakArabic("انتهت المسابقة");
+showEndModal(
+"انتهى الوقت!",
+"انتهى العد التنازلي قبل اختيار الإجابة. رصيدك المضمون هو: " + guaranteedText + "."
+);
+}
+}
+function handleTimeOut() {
+isLocked = true;
+speakArabic("انتهت المسابقة");
+const item = activeQuestions.at(currentIndex);
+const correctIdx = item.answer;
+document.getElementById("opt-" + correctIdx).classList.add("correct");
+document.getElementById("status-banner").textContent = "انتهى الوقت المخصص للسؤال! اقرأ الفائدة بالأسفل:";
+showExplanation(item, "timeout");
+}
+function renderLadder() {
+const ladderList = document.getElementById("ladder-list");
+ladderList.innerHTML = "";
+prizes.forEach(function(prize, idx) {
+const li = document.createElement("li");
+li.className = "ladder-item";
+if (safeMilestones.includes(idx) || idx === prizes.length - 1) {
+li.classList.add("milestone");
+}
+if (idx === currentIndex) {
+li.classList.add("active");
+} else if (idx < currentIndex) {
+li.classList.add("passed");
+}
+li.innerHTML = "" + (idx + 1) + "" + prize + "";
+ladderList.appendChild(li);
+});
+}
+function loadQuestion() {
+isLocked = false;
+pendingAction = null;
+document.getElementById("explanation-box").classList.remove("show");
+document.getElementById("btn-next").classList.remove("show");
+document.getElementById("btn-withdraw").style.display = "inline-block";
+const item = activeQuestions.at(currentIndex);
+document.getElementById("category-badge").textContent = "التصنيف: " + item.cat;
+document.getElementById("question-text").textContent = item.q;
+document.getElementById("status-banner").textContent =
+"السؤال رقم " + (currentIndex + 1) + " بقيمة " + prizes.at(currentIndex);
+const container = document.getElementById("options-container");
+container.innerHTML = "";
+item.options.forEach(function(opt, i) {
+const btn = document.createElement("button");
+btn.className = "option-btn";
+btn.id = "opt-" + i;
+btn.innerHTML = "" + letters.at(i) + ": " + opt + "";
+btn.onclick = function() { selectAnswer(i); };
+container.appendChild(btn);
+});
+renderLadder();
+startTimer();
+}
+function selectAnswer(selectedIdx) {
+if (isLocked) return;
+isLocked = true;
+stopTimer();
+const item = activeQuestions.at(currentIndex);
+const correctIdx = item.answer;
+const selectedBtn = document.getElementById("opt-" + selectedIdx);
+const correctBtn = document.getElementById("opt-" + correctIdx);
+selectedBtn.classList.add("selected");
+document.getElementById("status-banner").textContent = "جاري التحقق من الإجابة...";
+setTimeout(function() {
+selectedBtn.classList.remove("selected");
+if (selectedIdx === correctIdx) {
+speakArabic("أحسنت");
+selectedBtn.classList.add("correct");
+updateHighScore(prizeValues.at(currentIndex));
+document.getElementById("status-banner").textContent = "أحسنت! إجابة صحيحة.";
+const step = (currentIndex === prizes.length - 1) ? "win" : "next";
+showExplanation(item, step);
+} else {
+speakArabic("إجابة خاطئة");
+selectedBtn.classList.add("wrong");
+correctBtn.classList.add("correct");
+document.getElementById("status-banner").textContent = "إجابة خاطئة! راجع الشرح بالأسفل:";
+showExplanation(item, "lose");
+}
+}, 650);
+}
+function getGuaranteedPrizeText() {
+if (currentIndex > 9) return prizes.at(9);
+if (currentIndex > 4) return prizes.at(4);
+return "0 نقطة";
+}
+function getGuaranteedPrizeNumeric() {
+if (currentIndex > 9) return prizeValues.at(9);
+if (currentIndex > 4) return prizeValues.at(4);
+return 0;
+}
+function useFiftyFifty() {
+if (used5050 || isLocked) return;
+used5050 = true;
+document.getElementById("btn-5050").disabled = true;
+const correctIdx = activeQuestions.at(currentIndex).answer;
+const allIndices = new Array(0, 1, 2, 3);
+const wrongIndices = allIndices.filter(function(i) { return i !== correctIdx; });
+wrongIndices.sort(function() { return Math.random() - 0.5; });
+document.getElementById("opt-" + wrongIndices.at(0)).classList.add("hidden-option");
+document.getElementById("opt-" + wrongIndices.at(1)).classList.add("hidden-option");
+document.getElementById("status-banner").textContent = "تم حذف إجابتين خاطئتين!";
+}
+function useAudience() {
+if (usedAudience || isLocked) return;
+usedAudience = true;
+document.getElementById("btn-audience").disabled = true;
+const correctIdx = activeQuestions.at(currentIndex).answer;
+const allIndices = new Array(0, 1, 2, 3);
+const visibleIndices = allIndices.filter(function(i) {
+return !document.getElementById("opt-" + i).classList.contains("hidden-option");
+});
+let remaining = 100;
+const votes = new Map();
+const correctVote = Math.floor(Math.random() * 21) + 55;
+votes.set(correctIdx, correctVote);
+remaining -= correctVote;
+const others = visibleIndices.filter(function(i) { return i !== correctIdx; });
+others.forEach(function(idx, pos) {
+if (pos === others.length - 1) {
+votes.set(idx, remaining);
+} else {
+const v = Math.floor(Math.random() * remaining);
+votes.set(idx, v);
+remaining -= v;
+}
+});
+const summary = visibleIndices
+.map(function(i) { return letters.at(i) + ": " + votes.get(i) + "%"; })
+.join("  |  ");
+document.getElementById("status-banner").textContent = "تصويت الجمهور ← " + summary;
+}
+function useSkip() {
+if (usedSkip || isLocked) return;
+usedSkip = true;
+document.getElementById("btn-skip").disabled = true;
+let pool = reservePool;
+if (selectedTopic !== "all") {
+const filtered = reservePool.filter(function(q) { return q.topic === selectedTopic; });
+if (filtered.length > 0) pool = filtered;
+}
+const randomReserve = pool.at(Math.floor(Math.random() * pool.length));
+activeQuestions.splice(currentIndex, 1, randomReserve);
+loadQuestion();
+document.getElementById("status-banner").textContent = "تم استبدال السؤال بسؤال احتياطي!";
+}
+function useExtraTime() {
+if (usedExtraTime || isLocked) return;
+usedExtraTime = true;
+document.getElementById("btn-time").disabled = true;
+timeLeft += 20;
+updateTimerUI();
+document.getElementById("status-banner").textContent = "تمت إضافة 20 ثانية إضافية للعداد!";
+}
+function withdrawGame() {
+if (isLocked) return;
+stopTimer();
+const earnedText = currentIndex === 0 ? "0 نقطة" : prizes.at(currentIndex - 1);
+const earnedNum = currentIndex === 0 ? 0 : prizeValues.at(currentIndex - 1);
+updateHighScore(earnedNum);
+speakArabic("انتهت المسابقة");
+showEndModal("تم الانسحاب بنجاح", "قررت الانسحاب والاحتفاظ برصيد: " + earnedText + ".");
+}
+function showEndModal(title, message) {
+document.getElementById("modal-title").textContent = title;
+document.getElementById("modal-message").textContent = message;
+document.getElementById("end-modal").classList.add("show");
+}
+function restartGame() {
+initGame();
+}
+window.addEventListener("DOMContentLoaded", initGame);
+
+
+   </script>
+
+</body>
+</html>

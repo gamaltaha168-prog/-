@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صفحتي الأولى</title>
+    
+<hr><button id="changeColorButton">Change Background Color</button>
+    <style>
+       /* Button Styling */
+button {
+    background-color: #008CBA;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+} 
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #50b2eb;
+        padding: 50px;
+      }
+      .container {
+        background-color: rgb(118, 176, 241);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        margin: auto;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: maroon;
+        color: white;
+        text-decoration: none;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>مرحباً بك في موقعي!</h1>
+      <p>
+        هذا قالب HTML جاهز ومصمم ليكون نقطة انطلاق ممتازة لتعلم وتسميع وقراءة
+        القران.
+      </p>
+      <!-- قم بتغيير رابط الصورة في src أو ضع صورة في نفس المجلد -->
+      <img
+        src="https://annabaa.org/aarticles/fileM/73/17796710016a139fd90bb72.jpg" alt="صورة توضيحية"
+        style="border-radius: 50%; width: 200px">
+      <br>
+      <a href="https://qari.app/" class="btn" target="_blank">القاريء</a>
+      <a href="https://ar.muqri.com/" class="btn" target="_blank">المقريء</a>
+      <br>
+      <a href="https://muhaffidh.app/" class="btn" target="_blank">التسميع</a>
+       <a href="https://tafsir.app/" class="btn"target="_blank">الباحث القرانى</a>
+      <br>
+      <a href="https://tanzil.net/#26:13" class="btn" target="_blank">مصحف تنزيل المفسر</a>
+      <br>
+      <a href="https://hefzmoyaser.net/hafs" class="btn" target="_blank">مصحف الحفظ الميسر</a>
+    </div>
+    <Script>
+// Function to change the background color of the body when the button is clicked
+document.getElementById("changeColorButton").addEventListener("click", function() {
+    const colors = ["#FF5733", "#33FF57", "#3357FF", "#F4F4F4", "#FFC300", "#2c3e50", "#500653"," #50b2eb"];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    document.body.style.backgroundColor = randomColor;
+     document.container.style.backgroundColor = randomColor;
+});
+
+
+</Script>
+  <footer>
+    <p>&copy; 2026 My Website. All rights reserved.لا تنسونا من صالح الدعاء GAMAL TAHA </p>
+</footer>    
+  </body>
+</html>
